@@ -1,6 +1,14 @@
-﻿node_modules/
-client/node_modules/
-server/node_modules/
+﻿# Ignore everything in the root directory
+/*
+
+# ! means "do not ignore" (whitelist)
+!/client
+!/server
+!/README.md
+!/.gitignore
+
+# Regular ignores (these still apply if they are inside client/server)
+node_modules/
 .expo/
 npm-debug.log
 yarn-error.log
@@ -11,4 +19,4 @@ build/
 coverage/
 .vscode/
 .idea/
-**/.git/
+.git/
