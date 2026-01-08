@@ -3,7 +3,7 @@ import { Modal } from 'react-native';
 import { YStack, XStack, Text, Button, ScrollView, View, Input, Label } from 'tamagui';
 import { Ionicons } from '@expo/vector-icons';
 import { useExpenses } from '../../src/context/ExpenseContext';
-import { useCurrency } from '../../src/context/SettingsContext';
+import { useCurrency, useSettings } from '../../src/context/SettingsContext';
 import { theme } from '../../src/constants/theme';
 import {
     startOfDay, endOfDay, subDays,
@@ -31,6 +31,7 @@ const getCategoryIcon = (category: string) => {
 export default function AnalyticsScreen() {
     const { expenses } = useExpenses();
     const { symbol } = useCurrency();
+    const { monthlyIncome } = useSettings();
     const [range, setRange] = useState<DateRange>('thisMonth');
 
     // Custom Range State
@@ -220,6 +221,10 @@ export default function AnalyticsScreen() {
             }
         }
 
+        if (range === 'thisMonth') {
+            income = Math.max(income, monthlyIncome);
+        }
+
         return {
             periodLabel,
             showComparison,
@@ -229,7 +234,7 @@ export default function AnalyticsScreen() {
             merchants,
             insights: insightsList
         };
-    }, [expenses, range, appliedCustomRange]);
+    }, [expenses, range, appliedCustomRange, monthlyIncome]);
 
     const handleApplyCustom = () => {
         const start = parseISO(customStart);
@@ -303,7 +308,7 @@ export default function AnalyticsScreen() {
                     <YStack f={1} bg={theme.cardBg} p="$4" br={24} space="$2" borderWidth={1} borderColor={theme.divider}>
                         <Text fontSize="$3" color={theme.textSecondary}>Income</Text>
                         <Text fontSize="$6" fontWeight="bold" color={theme.textPrimary}>{symbol}{analytics.stats.income.toLocaleString()}</Text>
-                        <Text fontSize="$2" color={theme.success} fontWeight="600">
+                        <Text fontSize="$2.5" color={theme.success} fontWeight="600">
                             Net: {analytics.stats.net >= 0 ? '+' : ''}{symbol}{Math.abs(analytics.stats.net).toLocaleString()}
                         </Text>
                     </YStack>
@@ -320,7 +325,7 @@ export default function AnalyticsScreen() {
                                     size={14}
                                     color={analytics.comparison.direction === 'up' ? theme.danger : theme.success}
                                 />
-                                <Text fontSize="$2" color={analytics.comparison.direction === 'up' ? theme.danger : theme.success} fontWeight="600">
+                                <Text fontSize="$2.5" color={analytics.comparison.direction === 'up' ? theme.danger : theme.success} fontWeight="600">
                                     {analytics.comparison.text}
                                 </Text>
                             </XStack>
@@ -335,7 +340,7 @@ export default function AnalyticsScreen() {
                 <YStack space="$4">
                     <Text fontSize="$5" fontWeight="bold" color={theme.textPrimary}>Spending by Category</Text>
 
-                    <YStack space="$3">
+                    <YStack space="$3" br={100}>
                         {analytics.categories.length === 0 ? (
                             <Text color={theme.textSecondary} fontSize="$3">No spending in this period.</Text>
                         ) : (
@@ -343,24 +348,24 @@ export default function AnalyticsScreen() {
                                 const iconData = getCategoryIcon(cat.name);
                                 const isTrendingUp = cat.trend > 0;
                                 return (
-                                    <YStack key={index} space="$2">
-                                        <XStack jc="space-between" ai="center">
-                                            <XStack space="$2" ai="center">
+                                    <YStack key={index} space="$2" br={100}>
+                                        <XStack jc="space-between" ai="center" br={100}>
+                                            <XStack space="$2" ai="center" br={100}>
                                                 <YStack w={32} h={32} br={10} bg={iconData.bg} ai="center" jc="center">
                                                     <Ionicons name={iconData.name as any} size={16} color={iconData.color} />
                                                 </YStack>
                                                 <YStack>
-                                                    <Text fontWeight="600" color={theme.textPrimary}>{cat.name}</Text>
+                                                    <Text fontWeight="600" br={100} color={theme.textPrimary}>{cat.name}</Text>
                                                     {analytics.showComparison && cat.trend !== 0 && (
-                                                        <Text fontSize="$2" color={isTrendingUp ? theme.danger : theme.success}>
+                                                        <Text fontSize="$2" br={100} color={isTrendingUp ? theme.danger : theme.success}>
                                                             {isTrendingUp ? '↑' : '↓'} {Math.abs(cat.trend).toFixed(0)}%
                                                         </Text>
                                                     )}
                                                 </YStack>
                                             </XStack>
-                                            <Text fontWeight="600" color={theme.textPrimary}>${cat.total.toLocaleString()}</Text>
+                                            <Text fontWeight="600" br={100} color={theme.textPrimary}>${cat.total.toLocaleString()}</Text>
                                         </XStack>
-                                        <View h={6} bg="rgba(255,255,255,0.1)" br="$full" overflow="hidden">
+                                        <View h={6} bg="rgba(255,255,255,0.1)" br={100} overflow="hidden">
                                             <View h="100%" width={`${(cat.percentage * 100).toFixed(1)}%`} bg={iconData.color} br="$full" />
                                         </View>
                                     </YStack>
@@ -371,7 +376,7 @@ export default function AnalyticsScreen() {
                 </YStack>
 
                 {/* E) TOP MERCHANTS */}
-                <YStack space="$4">
+                <YStack space="$4" br={100}>
                     <Text fontSize="$5" fontWeight="bold" color={theme.textPrimary}>Top Merchants</Text>
                     <YStack space="$3">
                         {analytics.merchants.length === 0 ? (
@@ -381,10 +386,10 @@ export default function AnalyticsScreen() {
                                 // Dynamic Merchant Icon based on Category
                                 const iconData = getCategoryIcon(merchant.category || 'Shop');
                                 return (
-                                    <XStack key={index} jc="space-between" ai="center" p="$3" bg={theme.cardBg} br={16} borderWidth={1} borderColor={theme.divider}>
+                                    <XStack key={index} jc="space-between" ai="center" p="$3" bg={theme.cardBg} br={100} borderWidth={1} borderColor={theme.divider}>
                                         <XStack space="$3" ai="center">
                                             <Text color={theme.textSecondary} fontWeight="bold" w={14}>{index + 1}</Text>
-                                            <YStack w={32} h={32} bg={iconData.bg} ai="center" jc="center" br="$full">
+                                            <YStack w={32} h={32} bg={iconData.bg} ai="center" jc="center" br={10}>
                                                 <Ionicons name={iconData.name as any} size={16} color={iconData.color} />
                                             </YStack>
                                             <Text fontWeight="600" color={theme.textPrimary} numberOfLines={1} w={140}>{merchant.name}</Text>

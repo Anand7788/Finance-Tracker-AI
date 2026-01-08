@@ -63,7 +63,7 @@ export default function ProfileScreen() {
     };
 
     return (
-        <DarkScreenContainer useSafeArea px="$4" pt="$2">
+        <DarkScreenContainer useSafeArea px="$4" pt="$2" mt="$7">
             <BackHeader title="Edit Profile" />
 
             <ScrollView contentContainerStyle={{ paddingBottom: 50 }} showsVerticalScrollIndicator={false}>

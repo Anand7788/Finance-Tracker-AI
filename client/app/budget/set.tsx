@@ -53,7 +53,7 @@ export default function SetBudgetScreen() {
     };
 
     return (
-        <DarkScreenContainer useSafeArea px="$4" pt="$2">
+        <DarkScreenContainer useSafeArea px="$4" pt="$2" mt="$7">
             <BackHeader title={isEditing ? 'Edit Limit' : 'Set Budget'} />
 
             <YStack space="$4" mt="$4">

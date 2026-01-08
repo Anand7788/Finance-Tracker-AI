@@ -17,7 +17,7 @@ interface User {
 interface AuthContextData {
     user: User | null;
     loading: boolean;
-    loginWithGoogle: (idToken: string) => Promise<void>;
+
     loginWithEmail: (email: string, pass: string) => Promise<void>;
     registerWithEmail: (name: string, email: string, pass: string) => Promise<void>;
     sendOtp: (phoneNumber: string, verifier: any) => Promise<void>;
@@ -58,17 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return () => unsubscribe();
     }, []);
 
-    // 1. Google Sign-In (Credential Exchange)
-    async function loginWithGoogle(idToken: string) {
-        try {
-            // Compat API: firebase.auth.GoogleAuthProvider
-            const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
-            await auth.signInWithCredential(credential);
-        } catch (error) {
-            console.error('Google Auth Error:', error);
-            throw error;
-        }
-    }
+
 
     // 2. Email Login
     async function loginWithEmail(email: string, pass: string) {
@@ -158,7 +148,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         <AuthContext.Provider value={{
             user,
             loading,
-            loginWithGoogle,
+
             loginWithEmail,
             registerWithEmail,
             sendOtp,

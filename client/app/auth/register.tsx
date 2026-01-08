@@ -80,7 +80,7 @@ export default function RegisterScreen() {
                                     unstyled
                                     color="white"
                                     placeholder="Full Name"
-                                    placeholderTextColor="rgba(255,255,255,0.4)"
+                                    placeholderTextColor={"rgba(255,255,255,0.4)" as any}
                                     ml="$3"
                                     value={name}
                                     onChangeText={(text: any) => setName(text)}
@@ -103,7 +103,7 @@ export default function RegisterScreen() {
                                     unstyled
                                     color="white"
                                     placeholder="Email"
-                                    placeholderTextColor="rgba(255,255,255,0.4)"
+                                    placeholderTextColor={"rgba(255,255,255,0.4)" as any}
                                     ml="$3"
                                     value={email}
                                     onChangeText={(text: any) => setEmail(text)}
@@ -127,7 +127,7 @@ export default function RegisterScreen() {
                                     unstyled
                                     color="white"
                                     placeholder="Password"
-                                    placeholderTextColor="rgba(255,255,255,0.4)"
+                                    placeholderTextColor={"rgba(255,255,255,0.4)" as any}
                                     ml="$3"
                                     value={password}
                                     onChangeText={(text: any) => setPassword(text)}
@@ -158,7 +158,7 @@ export default function RegisterScreen() {
                                         unstyled
                                         color="white"
                                         placeholder="Confirm Password"
-                                        placeholderTextColor="rgba(255,255,255,0.4)"
+                                        placeholderTextColor={"rgba(255,255,255,0.4)" as any}
                                         ml="$3"
                                         value={confirmPassword}
                                         onChangeText={(text: any) => setConfirmPassword(text)}
@@ -182,21 +182,8 @@ export default function RegisterScreen() {
                                 {isLoading ? <Spinner color="white" /> : <Text color="white" fontSize="$4" fontWeight="bold">Create Account</Text>}
                             </Button>
 
-                            {/* Disabled Social Section */}
-                            <XStack space="$4" mt="$2">
-                                <Button f={1} bg="rgba(255,255,255,0.05)" borderColor="rgba(255,255,255,0.1)" borderWidth={1} h={56} br={100} opacity={0.5} disabled>
-                                    <XStack space="$2" ai="center">
-                                        <Ionicons name="logo-google" size={20} color="white" />
-                                        <Text adjustsFontSizeToFit={true} numberOfLines={1} color="white">Google</Text>
-                                    </XStack>
-                                </Button>
-                                <Button f={1} bg="rgba(255,255,255,0.05)" borderColor="rgba(255,255,255,0.1)" borderWidth={1} h={56} br={100} opacity={0.5} disabled>
-                                    <XStack space="$2" ai="center">
-                                        <Ionicons name="logo-apple" size={20} color="white" />
-                                        <Text adjustsFontSizeToFit={true} numberOfLines={1} color="white">Apple</Text>
-                                    </XStack>
-                                </Button>
-                            </XStack>
+                            {/* Disabled Social Section - REMOVED */}
+
 
                             {/* Footer */}
                             <XStack jc="center" mt="$4" space="$2">

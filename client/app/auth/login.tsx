@@ -178,22 +178,8 @@ export default function LoginScreen() {
                                 {isLoading ? <Spinner color="white" /> : <Text color="white" fontSize="$4" fontWeight="bold">Log in</Text>}
                             </Button>
 
-                            {/* Disabled Social Section */}
-                            <XStack space="$4" mt="$2">
-                                <Button f={1} bg="rgba(255,255,255,0.05)" borderColor="rgba(255,255,255,0.1)" borderWidth={1} h={56} br={100} opacity={0.5} disabled>
-                                    <XStack space="$2" ai="center">
-                                        <Ionicons name="logo-google" size={20} color="white" />
-                                        <Text adjustsFontSizeToFit={true} numberOfLines={1} color="white">Google</Text>
-                                    </XStack>
-                                </Button>
-                                {/* Apple intentionally omitted or can add similarly if requested, focusing on single disabled example for layout balance if preferred, but user prompt said "Social Section" generally. Adding Apple for symmetry if needed, but Prompt only explicitly listed Google under "Disabled social section". I'll add Apple to be safe for "Premium" feel symmetry. */}
-                                <Button f={1} bg="rgba(255,255,255,0.05)" borderColor="rgba(255,255,255,0.1)" borderWidth={1} h={56} br={100} opacity={0.5} disabled>
-                                    <XStack space="$2" ai="center">
-                                        <Ionicons name="logo-apple" size={20} color="white" />
-                                        <Text adjustsFontSizeToFit={true} numberOfLines={1} color="white">Apple</Text>
-                                    </XStack>
-                                </Button>
-                            </XStack>
+                            {/* Disabled Social Section - REMOVED */}
+
 
                             {/* Footer */}
                             <XStack jc="center" mt="$4" space="$2">
